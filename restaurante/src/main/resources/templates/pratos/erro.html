@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>ERRO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+    <header>
+       <h1>🍽️ Cardápio do Restaurante</h1>
+    </header>
+
+    <main>
+        <h2>Erro</h2>
+     <p class="mensagem-erro" th:text="${erro}"></p>
+    </main>
+</body>
+</html>

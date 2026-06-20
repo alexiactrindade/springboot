@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">  <!-- aplicação completa front-end com java, injetando valores do Model no HTML -->
+<head>
+    <meta charset="UTF-8"/>
+    <title>Cardápio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <h1>🍽️ Cardápio do Restaurante</h1>
+    <a class="btn btn-primary" th:href="@{/pratos/novo-prato}">+ Novo prato</a>
+</header>
+
+<main>
+    <div th:if="${mensagem}" class="alerta" th:text="${mensagem}"></div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Disponível</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pratos}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nome}"></td>
+            <td th:text="${p.categoria}"></td>
+            <td th:text="'R$ ' + ${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}"></td>
+            <td th:text="${p.pratoDisponivel} ? 'Sim' : 'Não'"></td>
+            <td>
+                <a class="btn" th:href="@{|/pratos/${p.id}/editar|}">Editar</a>
+                <form th:action="@{|/pratos/${p.id}/excluir|}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Excluir este prato?');">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(pratos)}">
+            <td colspan="6" style="text-align:center">Nenhum prato cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
